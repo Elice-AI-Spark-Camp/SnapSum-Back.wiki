@@ -93,7 +93,8 @@
 ### **Request Body:**
 ```json
 {
-  "summary_id": 123
+  "summary_id": 123,
+  "style": "polaroid"
 }
 ```
 
