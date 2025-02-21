@@ -26,7 +26,7 @@
 ```json
 {
   "summary_id": 123,
-  "summary_text": "요약된 텍스트...",
+  "summary_text": "첫 번째 문단<br>두 번째 문단<br>세 번째 문단",
   "paragraphs": [
     "첫 번째 문단",
     "두 번째 문단",
@@ -38,21 +38,29 @@
 
 ---
 
-## 📌 2. 문단 선택 저장
+## 📌 2. 문단 수정
 ### **Endpoint:**
-**PATCH** `/summary/{summary_id}/paragraphs`
+**PUT** `/summary`
 
 ### **Request Body:**
 ```json
 {
-  "selected_paragraphs": [0, 2]
+  "summary_id": 123,
+  "summary_text": "새로운 요약 내용입니다.<br>이 내용은 업데이트되었습니다.<br>문단이 자동으로 나누어집니다."
 }
 ```
 
 ### **Response:**
 ```json
 {
-  "message": "문단 선택 완료"
+  "summary_id": 123,
+  "summary_text": "새로운 요약 내용입니다.<br>이 내용은 업데이트되었습니다.<br>문단이 자동으로 나누어집니다.",
+  "paragraphs": [
+    "새로운 요약 내용입니다.",
+    "이 내용은 업데이트되었습니다.",
+    "문단이 자동으로 나누어집니다."
+  ],
+  "platform": "web"
 }
 ```
 
